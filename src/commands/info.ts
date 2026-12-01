@@ -13,7 +13,7 @@ export const command = {
   async execute(interaction: ChatInputCommandInteraction) {
     const client = getClient(interaction);
 
-    if (interaction.replied || interaction.deferred) {
+    if (interaction.replied) {
       return;
     }
 
@@ -41,7 +41,7 @@ export const command = {
       });
     } catch (error) {
       client.logger.error(toError(error, 'Error in info command'));
-      if (!interaction.replied && !interaction.deferred) {
+      if (!interaction.replied) {
         try {
           await safeReply(interaction, {
             content: '정보를 가져오는 중 오류가 발생했어요.',
