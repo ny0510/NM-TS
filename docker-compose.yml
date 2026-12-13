@@ -29,7 +29,7 @@ services:
   lavalink:
     build:
       context: ./docker/radio-audio
-    image: nm-lavalink:4.2.2-radio
+    image: nm-lavalink:4.3.0-radio
     container_name: lavalink
     restart: unless-stopped
     environment:

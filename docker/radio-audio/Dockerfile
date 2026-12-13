@@ -1,6 +1,6 @@
-FROM ghcr.io/lavalink-devs/lavalink:4.2.2-alpine AS lavalink
+FROM ghcr.io/lavalink-devs/lavalink:4.3.0-alpine AS lavalink
 
-FROM eclipse-temurin:17-jdk AS plugin-builder
+FROM eclipse-temurin:25-jdk-alpine AS plugin-builder
 WORKDIR /build
 COPY --from=lavalink /opt/Lavalink/Lavalink.jar ./
 RUN jar -xf Lavalink.jar BOOT-INF/lib BOOT-INF/classes

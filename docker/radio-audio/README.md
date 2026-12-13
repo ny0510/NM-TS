@@ -1,6 +1,8 @@
 # 라디오 재생용 Lavalink
 
-Lavalink 4.2.2 / Lavaplayer 2.2.6의 기본 HLS 처리는 MPEG-TS를 가정합니다. KBS 등의 AAC 세그먼트는 오디오 없이 종료되므로 `nm-hls` 플러그인이 세그먼트 헤더를 확인해 AAC, MPEG-TS, 초기화 파일이 있는 fragmented MP4를 각각 처리합니다. HTTP 소스가 켜져 있을 때만 등록되며 기존 HTTP 프록시 설정도 적용합니다.
+Lavalink 4.3.0 Alpine 이미지에는 Java 25와 Lavaplayer 2.2.7이 포함됩니다. 라디오용 실행 스크립트에도 공식 Alpine 이미지의 JVM 옵션을 적용합니다.
+
+Lavaplayer의 기본 HLS 처리는 MPEG-TS를 가정합니다. KBS 등의 AAC 세그먼트는 오디오 없이 종료되므로 `nm-hls` 플러그인이 세그먼트 헤더를 확인해 AAC, MPEG-TS, 초기화 파일이 있는 fragmented MP4를 각각 처리합니다. HTTP 소스가 켜져 있을 때만 등록되며 기존 HTTP 프록시 설정도 적용합니다.
 
 iFM 서울 90.7의 마스터 재생목록은 `/live/...` 형태의 루트 상대경로를 반환합니다. 기존 라이브러리가 디렉터리를 중복해서 붙이던 부분을 표준 URI 해석으로 처리하고, `EXT-X-MAP` 초기화 파일을 MP4 세그먼트보다 먼저 읽습니다. 특정 방송 URL을 치환하는 방식은 아닙니다. 암호화, 바이트 범위 요청, 재생 도중 초기화 파일이 바뀌는 HLS는 지원하지 않습니다.
 
